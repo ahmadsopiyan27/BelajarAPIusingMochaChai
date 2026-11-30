@@ -11,7 +11,6 @@ const newProduct = {
   price: 29.99,
   description: 'A test product created by the API automation suite.',
   category: 'books',
-  image: 'https://example.com/qa-automation-handbook.jpg',
 };
 
 describe('Products API', function () {
@@ -21,12 +20,12 @@ describe('Products API', function () {
 
       expect(response.status).to.equal(200);
       expect(response.headers['content-type']).to.include('application/json');
-      expect(response.body).to.be.an('array').that.is.not.empty;
+      expect(response.body.products).to.be.an('array').that.is.not.empty;
     });
 
     it('matches the product response contract', async function () {
       const response = await productsApi.getAll();
-      const isValid = validateProduct(response.body[0]);
+      const isValid = validateProduct(response.body.products[0]);
 
       expect(response.status).to.equal(200);
       expect(isValid, JSON.stringify(validateProduct.errors)).to.equal(true);
@@ -42,15 +41,15 @@ describe('Products API', function () {
       expect(validateProduct(response.body), JSON.stringify(validateProduct.errors)).to.equal(true);
     });
 
-    it('returns an empty response for an unknown product', async function () {
+    it('returns a not-found response for an unknown product', async function () {
       const response = await productsApi.getById(999999);
 
-      expect(response.status).to.equal(200);
-      expect(response.text).to.equal('');
+      expect(response.status).to.equal(404);
+      expect(response.body.message).to.include('not found');
     });
   });
 
-  describe('POST /products', function () {
+  describe('POST /products/add', function () {
     it('creates a product using the submitted payload', async function () {
       const response = await productsApi.create(newProduct);
 

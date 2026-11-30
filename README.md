@@ -1,6 +1,6 @@
 # API Automation with Mocha, Chai, and Supertest
 
-A maintainable REST API automation project covering positive, negative, and contract-validation scenarios against the public Fake Store API.
+A maintainable REST API automation project covering positive, negative, and contract-validation scenarios against the public DummyJSON API.
 
 ## What this project demonstrates
 
@@ -54,7 +54,7 @@ The report is written to `reports/api-test-report.html`.
 
 ## Configuration
 
-The default target is the public Fake Store API. To use another environment:
+The default target is the public DummyJSON API. To use another environment:
 
 ```bash
 cp .env.example .env
@@ -64,4 +64,4 @@ Then update `API_BASE_URL` in `.env`.
 
 ## Notes
 
-Fake Store API is a public test service. Its create endpoint simulates persistence, so this suite validates the returned contract and submitted payload rather than relying on data being stored permanently.
+DummyJSON is a public test service. Its create endpoint simulates persistence, so this suite validates the returned contract and submitted payload rather than relying on data being stored permanently.
