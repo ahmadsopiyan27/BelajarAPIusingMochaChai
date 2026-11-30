@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "description": "Maintainable API automation framework using Mocha, Chai, Supertest, and AJV.",
   "overrides": {
     "glob": "^15.0.0",

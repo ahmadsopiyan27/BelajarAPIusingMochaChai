@@ -37,7 +37,7 @@ A maintainable REST API automation project covering positive, negative, and cont
 
 ## Run locally
 
-Requirements: Node.js 22 or newer.
+Requirements: Node.js 22 or newer. CI runs on Node.js 24 LTS.
 
 ```bash
 npm ci
